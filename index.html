@@ -1,0 +1,213 @@
+<style>
+.dzpp-wrap{padding-bottom:35px;--dzpp-navy:#080f1e;--dzpp-navy2:#0d1829;--dzpp-teal:#00c4d4;--dzpp-gold:#f5a623;--dzpp-pink:#e8215a;--dzpp-white:#fff;--dzpp-muted:rgba(255,255,255,0.45);--dzpp-gb:rgba(255,255,255,0.07);font-family:'Helvetica Neue',Arial,sans-serif;background:var(--dzpp-navy);color:var(--dzpp-white);padding:0;margin:0;width:100%}
+.dzpp-wrap *{box-sizing:border-box;margin:0;padding:0}
+
+/* HERO */
+.dzpp-hero{position:relative;padding:64px 32px 52px;text-align:center;overflow:hidden}
+.dzpp-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 0%,rgba(0,196,212,0.16) 0%,transparent 70%),radial-gradient(ellipse 30% 30% at 90% 90%,rgba(245,166,35,0.07) 0%,transparent 70%);pointer-events:none}
+.dzpp-hero-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;position:relative}
+.dzpp-hero-brand img{width:40px;height:40px;object-fit:contain}
+.dzpp-hero-brand span{font-size:0.9rem;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.5);text-transform:uppercase}
+.dzpp-hero-brand span em{color:var(--dzpp-teal);font-style:normal}
+.dzpp-eyebrow{display:inline-block;font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--dzpp-teal);border:1px solid rgba(0,196,212,0.3);border-radius:20px;padding:4px 14px;margin-bottom:18px;position:relative}
+.dzpp-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:300;letter-spacing:-1px;line-height:1.1;position:relative;margin-bottom:14px}
+.dzpp-hero h1 strong{font-weight:800;color:var(--dzpp-teal)}
+.dzpp-hero p{color:var(--dzpp-muted);font-size:1.2rem;line-height:1.7;max-width:480px;margin:0 auto 24px;position:relative}
+.dzpp-meta{display:inline-flex;align-items:center;gap:8px;font-size:1rem;color:var(--dzpp-muted);position:relative}
+.dzpp-meta i{color:var(--dzpp-gold)}
+.dzpp-rule{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;position:relative}
+.dzpp-rule .l{display:block;height:1px;width:60px;background:var(--dzpp-teal);opacity:0.4}
+.dzpp-rule .d{width:6px;height:6px;border-radius:50%;background:var(--dzpp-gold);flex-shrink:0}
+
+/* BODY LAYOUT */
+.dzpp-body{max-width:1020px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start}
+@media(max-width:760px){.dzpp-body{grid-template-columns:1fr}}
+
+/* STICKY TOC */
+.dzpp-toc{position:sticky;top:62px}
+.dzpp-toc-inner{background:rgba(255,255,255,0.03);border:1px solid var(--dzpp-gb);border-radius:14px;padding:20px}
+.dzpp-toc-title{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--dzpp-teal);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.dzpp-toc-title::after{content:'';flex:1;height:1px;background:var(--dzpp-gb)}
+.dzpp-toc-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.dzpp-toc-list a{font-size:1.2rem;color:var(--dzpp-muted);text-decoration:none;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;transition:all 0.2s;line-height:1.4}
+.dzpp-toc-list a::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--dzpp-gb);flex-shrink:0;transition:background 0.2s}
+.dzpp-toc-list a:hover{color:var(--dzpp-white);background:rgba(0,196,212,0.07)}
+.dzpp-toc-list a:hover::before{background:var(--dzpp-teal)}
+@media(max-width:760px){.dzpp-toc{display:none}}
+
+/* CONTENT */
+.dzpp-content{display:flex;flex-direction:column;gap:20px}
+
+/* SECTION CARD */
+.dzpp-section{background:rgba(255,255,255,0.03);border:1px solid var(--dzpp-gb);border-radius:16px;overflow:hidden;transition:border-color 0.2s}
+.dzpp-section:hover{border-color:rgba(0,196,212,0.15)}
+.dzpp-sec-head{padding:22px 28px 18px;border-bottom:1px solid var(--dzpp-gb);display:flex;align-items:center;gap:14px}
+.dzpp-sec-icon{width:38px;height:38px;border-radius:10px;background:rgba(0,196,212,0.1);border:1px solid rgba(0,196,212,0.2);display:flex;align-items:center;justify-content:center;color:var(--dzpp-teal);font-size:0.9rem;flex-shrink:0}
+.dzpp-sec-head h2{font-size:1.05rem;font-weight:700;color:var(--dzpp-white)}
+.dzpp-sec-body{padding:22px 28px 26px;font-size:1.1rem;color:rgba(255,255,255,0.7);line-height:1.8}
+.dzpp-sec-body p{margin-bottom:14px}
+.dzpp-sec-body p:last-child{margin-bottom:0}
+.dzpp-sec-body a{color:var(--dzpp-teal);text-decoration:none}
+.dzpp-sec-body a:hover{text-decoration:underline}
+.dzpp-sec-body ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.dzpp-sec-body ul li{display:flex;align-items:flex-start;gap:10px}
+.dzpp-sec-body ul li::before{content:'\f00c';font-family:'Font Awesome 5 Free';font-weight:900;font-size:0.65rem;color:var(--dzpp-teal);margin-top:5px;flex-shrink:0}
+
+/* empty section */
+.dzpp-empty{padding:22px 28px;font-size:0.88rem;color:rgba(255,255,255,0.25);font-style:italic;display:flex;align-items:center;gap:8px}
+.dzpp-empty i{color:rgba(255,255,255,0.15)}
+
+/* FOOTER STRIP */
+.dzpp-foot{width:100%;padding:0 20px 24px}
+.dzpp-foot-inner{background:rgba(0,196,212,0.05);border:1px solid rgba(0,196,212,0.15);border-radius:14px;padding:20px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.dzpp-foot-inner i{color:var(--dzpp-teal);font-size:1.2rem;flex-shrink:0}
+.dzpp-foot-text{font-size:0.88rem;color:var(--dzpp-muted);line-height:1.6;flex:1}
+.dzpp-foot-text strong{color:var(--dzpp-white)}
+.dzpp-foot-btn{background:linear-gradient(135deg,#e8215a,#b81545);border:none;border-radius:9px;padding:10px 22px;color:#fff;font-size:0.85rem;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:opacity 0.2s;text-decoration:none;display:inline-block}
+.dzpp-foot-btn:hover{opacity:0.9}
+</style>
+
+<div class="dzpp-wrap">
+
+  <!-- HERO -->
+  <div class="dzpp-hero">
+    <div class="dzpp-hero-brand">
+      <img src="/wp-content/uploads/discover-zamboanga-logo.png" alt="Discover Zamboanga" onerror="this.style.display='none'">
+      <span><em>Discover</em>Zamboanga</span>
+    </div>
+    <div class="dzpp-eyebrow"><i class="fas fa-shield-alt"></i> &nbsp;Legal</div>
+    <h1>Privacy <strong>Policy</strong></h1>
+    <p>We are committed to protecting your personal data in accordance with the Philippine Data Privacy Act of 2012 (RA 10173).</p>
+    <div class="dzpp-meta"><i class="fas fa-calendar-alt"></i> Last updated: April 24, 2026 &nbsp;·&nbsp; <i class="fas fa-globe"></i> discoverzamboanga.com</div>
+    <div class="dzpp-rule"><span class="l"></span><span class="d"></span><span class="l"></span></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="dzpp-body">
+
+    <!-- TOC -->
+    <div class="dzpp-toc">
+      <div class="dzpp-toc-inner">
+        <div class="dzpp-toc-title">Contents</div>
+        <ul class="dzpp-toc-list">
+          <li><a href="#dzpp-whoweare">Who We Are</a></li>
+          <li><a href="#dzpp-data">Data We Collect</a></li>
+          <li><a href="#dzpp-comments">Comments</a></li>
+          <li><a href="#dzpp-media">Media</a></li>
+          <li><a href="#dzpp-cookies">Cookies</a></li>
+          <li><a href="#dzpp-embedded">Embedded Content</a></li>
+          <li><a href="#dzpp-retention">Data Retention</a></li>
+          <li><a href="#dzpp-rights">Your Rights</a></li>
+          <li><a href="#dzpp-sharing">Data Sharing</a></li>
+          <li><a href="#dzpp-sent">Where Data Goes</a></li>
+          <li><a href="#dzpp-protection">Data Protection</a></li>
+          <li><a href="#dzpp-breach">Breach Procedures</a></li>
+          <li><a href="#dzpp-thirdparty">Third Parties</a></li>
+          <li><a href="#dzpp-automated">Automated Decisions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTIONS -->
+    <div class="dzpp-content">
+
+      <div class="dzpp-section" id="dzpp-whoweare">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-building"></i></div><h2>Who We Are</h2></div>
+        <div class="dzpp-sec-body">
+          DiscoverZamboanga is a local business directory that connects users with businesses and services in Zamboanga City, operating under RA 10173.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-data">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-database"></i></div><h2>Data We Collect</h2></div>
+        <div class="dzpp-sec-body">
+          We collect name, email, IP address, device information, comments, and business listing data to operate and improve our services.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-comments">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-comments"></i></div><h2>Comments</h2></div>
+        <div class="dzpp-sec-body">
+          We collect comment data, IP address, and browser information to prevent spam and ensure platform security.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-cookies">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-cookie-bite"></i></div><h2>Cookies</h2></div>
+        <div class="dzpp-sec-body">
+          Cookies are used to improve user experience, remember preferences, and analyze traffic. Non-essential cookies require consent.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-retention">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-history"></i></div><h2>Data Retention</h2></div>
+        <div class="dzpp-sec-body">
+          Data is retained only as long as necessary for operational, legal, and security purposes.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-rights">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-user-shield"></i></div><h2>Your Rights</h2></div>
+        <div class="dzpp-sec-body">
+          Under RA 10173, you have the right to be informed, access, object, correct, erase, port your data, and claim damages.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-sharing">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-share-alt"></i></div><h2>Data Sharing</h2></div>
+        <div class="dzpp-sec-body">
+          We do not sell data. We only share with service providers required to operate the website.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-sent">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-paper-plane"></i></div><h2>Where Data Goes</h2></div>
+        <div class="dzpp-sec-body">
+          Data may be processed by trusted third-party tools such as analytics, hosting, and spam protection services.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-protection">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-lock"></i></div><h2>Data Protection</h2></div>
+        <div class="dzpp-sec-body">
+          We use SSL encryption, access controls, monitoring systems, and secure authentication to protect your data.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-breach">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-exclamation-triangle"></i></div><h2>Data Breach</h2></div>
+        <div class="dzpp-sec-body">
+          If a breach occurs, we will notify affected users and relevant authorities within a reasonable period as required by law.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-thirdparty">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-plug"></i></div><h2>Third Parties</h2></div>
+        <div class="dzpp-sec-body">
+          Third-party services like maps, analytics, and social platforms may process data under their own privacy policies.
+        </div>
+      </div>
+
+      <div class="dzpp-section" id="dzpp-automated">
+        <div class="dzpp-sec-head"><div class="dzpp-sec-icon"><i class="fas fa-robot"></i></div><h2>Automated Decisions</h2></div>
+        <div class="dzpp-sec-body">
+          We do not use automated decision-making that produces legal or significant effects on users.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="dzpp-foot">
+    <div class="dzpp-foot-inner">
+      <i class="fas fa-envelope-open-text"></i>
+      <div class="dzpp-foot-text">
+        <strong>Have questions about your data?</strong><br>
+        Contact us anytime.
+      </div>
+      <a class="dzpp-foot-btn" href="/contact">Contact Us</a>
+    </div>
+  </div>
+
+</div>
